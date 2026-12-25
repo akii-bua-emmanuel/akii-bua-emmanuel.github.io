@@ -1,12 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akii Bua Emmanuel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akii Bua Emmanuel | Backend and fintech</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f4;--card:#fff;--ink:#0e2a30;--soft:#4a646a;--accent:#f2a900;--line:#c9d8db}
+@media (prefers-color-scheme:dark){:root{--bg:#0b2127;--card:#12313a;--ink:#e8f3f4;--soft:#9fbac0;--line:#25505b}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main,nav,footer{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;gap:20px;padding-top:20px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px;align-items:center;padding:70px 0}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;font-weight:800;margin-bottom:18px}
+h2{font-size:1.8rem;margin-bottom:16px}
+p{color:var(--soft)}
+section{padding:36px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+button{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--accent);color:#0e2a30}
+form{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin:14px 0}
+li{list-style:none;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}
+ul{padding:0}
+.total{font-size:2rem;font-weight:800}
+.filters{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+details{border-top:2px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-size:1.25rem;font-weight:600}
+summary span{float:right;font-size:.9rem;font-weight:400;color:var(--soft)}
+footer{padding:40px 20px}
+</style>
 </head>
 <body>
-  <h1>Akii Bua Emmanuel</h1>
-  <p>Computer science student at MUST. Aspiring backend and fintech engineer.</p>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<main>
+<div class="hero">
+  <div>
+    <h1>Akii Bua Emmanuel</h1>
+    <p>I’m a computer science student at MUST, working towards a career as a backend and fintech engineer. I like building things that solve real problems.</p>
+  </div>
+  <div class="box">
+    <p>Try it: add an expense</p>
+    <div class="total" id="total" aria-live="polite"></div>
+    <form id="form">
+      <input id="what" placeholder="What for?" aria-label="What for" required>
+      <input id="amount" type="number" min="1" placeholder="UGX" aria-label="Amount in shillings" required>
+      <button>Add</button>
+    </form>
+    <ul id="list"></ul>
+  </div>
+</div>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="python" aria-pressed="false">Python</button>
+    <button data-f="product" aria-pressed="false">Campus product</button>
+  </div>
+  <details data-t="python"><summary>Expense tracker <span>Planned</span></summary>
+    <p>A personal tool to record spending, built with Python, SQLite and Flask.</p></details>
+  <details data-t="product"><summary>Muster Wave <span>Planned</span></summary>
+    <p>A second-hand marketplace where MUST students buy from and sell to each other.</p></details>
+  <details data-t="python"><summary>Mobile money wallet API <span>Planned</span></summary>
+    <p>A practice backend that moves pretend money between test accounts, using FastAPI.</p></details>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p>I’ve studied Python and C, and I’m learning HTML, CSS and JavaScript. I also edit video.</p>
+</section>
+</main>
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p><a href="mailto:akiibuaemma@gmail.com">akiibuaemma@gmail.com</a></p>
+  <p><a href="https://github.com/akii-bua-emmanuel">GitHub</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+let items = [{what:"Lunch", amount:5000}, {what:"Transport", amount:2000}];
+function draw(){
+  $("list").innerHTML = "";
+  items.forEach(i => {
+    const li = document.createElement("li");
+    const a = document.createElement("span"), b = document.createElement("span");
+    a.textContent = i.what;
+    b.textContent = "UGX " + i.amount.toLocaleString();
+    li.append(a, b);
+    $("list").append(li);
+  });
+  $("total").textContent = "UGX " + items.reduce((s,i) => s + i.amount, 0).toLocaleString();
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  items.push({what:$("what").value, amount:Number($("amount").value)});
+  e.target.reset();
+  draw();
+};
+document.querySelectorAll("[data-f]").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  document.querySelectorAll("details").forEach(d => d.hidden = btn.dataset.f !== "all" && d.dataset.t !== btn.dataset.f);
+});
+draw();
+</script>
 </body>
 </html>
