@@ -43,28 +43,40 @@ nav{position:sticky;top:0;background:var(--bg);padding-block:16px;z-index:2}
 .time{border-left:3px solid var(--accent);padding-left:18px}
 .time h3+p{margin-bottom:18px}
 [hidden]{display:none!important}
+.hero{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.side{text-align:center;max-width:340px;width:100%;justify-self:center}
+.side .photo{width:200px;height:200px}
+/* colours and hover */
+:root{--g:linear-gradient(120deg,#ffb703,#ff5d8f,#7b5cff)}
+body{background:radial-gradient(circle at 10% 0%,#ffb70340,transparent 40%),radial-gradient(circle at 95% 25%,#7b5cff40,transparent 40%),radial-gradient(circle at 20% 90%,#00b4a040,transparent 45%),var(--bg) fixed}
+nav{backdrop-filter:blur(10px);background:transparent}
+nav a{text-decoration:none;padding:4px 12px;border-radius:99px;transition:.25s}
+nav a:hover{background:var(--g);color:#fff}
+h2::after{content:"";display:block;width:60px;height:5px;border-radius:9px;background:var(--g)}
+.photo{border:5px solid transparent;background:var(--g) border-box;transition:.4s}
+.box{transition:.3s}
+.box:hover{transform:translateY(-8px);border-color:#ff5d8f;box-shadow:0 14px 34px #7b5cff55}
+.box:hover .photo{transform:rotate(4deg) scale(1.06)}
+.btns a,.filters button{border-radius:99px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;color:var(--ink);transition:.3s}
+.btns a:first-child,.btns a:hover,.filters button:hover,.filters button[aria-pressed=true]{background:var(--g) border-box;border-color:transparent;color:#1a0b2e;font-weight:600}
+.btns a:hover,.filters button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px #ff5d8f66}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.box:hover,.btns a:hover{transform:none}}
+details{border:0;padding:12px 0 0}summary{font-size:1rem}
+:root[data-theme=light]{--bg:#eef3f4;--card:#fff;--ink:#0e2a30;--soft:#4a646a;--line:#c9d8db}
+:root[data-theme=dark]{--bg:#0b2127;--card:#12313a;--ink:#e8f3f4;--soft:#9fbac0;--line:#25505b}
 </style>
 </head>
 <body>
-<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="cv.html">CV</a><a href="blog.html">Blog</a><button id="theme" type="button">Light / dark</button></nav>
 <main>
 <div class="hero">
   <div>
-    <img class="photo" src="me.jpg" alt="Akii Bua Emmanuel" onerror="this.remove()">
-    <h1>Akii Bua Emmanuel</h1>
-    <p>I’m a computer science student at MUST, working towards a career as a backend and fintech engineer. I like building things that solve real problems.</p>
-    <div class="btns"><a href="#projects">See my projects</a><a href="#contact">Contact me</a><a href="https://github.com/akii-bua-emmanuel">GitHub</a></div>
+    <p>Computer science student in Mbarara, Uganda</p>
+    <h1>Learning to build backend and fintech systems</h1>
+    <p>I’m Akii Bua Emmanuel, working towards a career as a backend and fintech engineer. I like building things that solve real problems.</p>
+    <div class="btns"><a href="#projects">See my projects</a><a href="#contact">Contact me</a><a href="cv.html">View my CV</a><a href="https://github.com/akii-bua-emmanuel">GitHub</a></div>
   </div>
-  <div class="box">
-    <p>Try it: add an expense</p>
-    <div class="total" id="total" aria-live="polite"></div>
-    <form id="form">
-      <input id="what" placeholder="What for?" aria-label="What for" required>
-      <input id="amount" type="number" min="1" placeholder="UGX" aria-label="Amount in shillings" required>
-      <button>Add</button>
-    </form>
-    <ul id="list"></ul>
-  </div>
+  <div class="box side"><img class="photo" src="me.jpg" alt="Akii Bua Emmanuel" onerror="this.remove()"><h3>Akii Bua Emmanuel</h3><p>Computer science, MUST</p><p>Building in public</p></div>
 </div>
 
 <section id="projects">
@@ -74,9 +86,13 @@ nav{position:sticky;top:0;background:var(--bg);padding-block:16px;z-index:2}
     <button data-f="python" aria-pressed="false">Python</button>
     <button data-f="product" aria-pressed="false">Campus product</button>
   </div>
-  <div class="cards"><article class="box" data-t="python"><h3>Expense tracker</h3><p>A personal tool to record and review my spending.</p><small>Python, SQLite, Flask. Planned</small></article><article class="box" data-t="product"><h3>Muster Wave</h3><p>A second-hand marketplace for MUST students.</p><small>Campus web app. Planned</small></article><article class="box" data-t="python"><h3>Mobile money wallet API</h3><p>A practice backend that moves pretend money between test accounts.</p><small>Python, FastAPI. Planned</small></article></div>
+  <div class="cards"><article class="box" data-t="python"><h3>Expense tracker</h3><p>A personal tool to record and review my spending.</p><details><summary>The story</summary><p>The problem: I want to know where my money goes. What I built and learned will be added as I work on it.</p></details><small>Python, SQLite, Flask. Planned</small></article><article class="box" data-t="product"><h3>Muster Wave</h3><p>A second-hand marketplace for MUST students.</p><details><summary>The story</summary><p>The problem: students have things to sell but struggle to market them, and buyers want sellers they can trust.</p></details><small>Campus web app. Planned</small></article><article class="box" data-t="python"><h3>Mobile money wallet API</h3><p>A practice backend that moves pretend money between test accounts.</p><details><summary>The story</summary><p>The goal: practise handling low balances, repeated payments and a record of every transaction.</p></details><small>Python, FastAPI. Planned</small></article></div>
 </section>
 
+<section>
+  <h2>What I’m focusing on</h2>
+  <div class="cards"><div class="box"><h3>Backend</h3><p>Learning to build APIs and work with databases in Python.</p></div><div class="box"><h3>Fintech</h3><p>Exploring how money moves, starting with an expense tracker.</p></div><div class="box"><h3>Web</h3><p>Learning HTML, CSS and JavaScript.</p></div></div>
+</section>
 <section id="skills">
   <h2>Skills</h2>
   <p>I’ve studied Python and C, and I’m learning HTML, CSS and JavaScript. I also edit video.</p>
@@ -95,31 +111,15 @@ nav{position:sticky;top:0;background:var(--bg);padding-block:16px;z-index:2}
   <p><a href="https://github.com/akii-bua-emmanuel">GitHub</a></p>
 </footer>
 <script>
-const $ = id => document.getElementById(id);
-let items = [{what:"Lunch", amount:5000}, {what:"Transport", amount:2000}];
-function draw(){
-  $("list").innerHTML = "";
-  items.forEach(i => {
-    const li = document.createElement("li");
-    const a = document.createElement("span"), b = document.createElement("span");
-    a.textContent = i.what;
-    b.textContent = "UGX " + i.amount.toLocaleString();
-    li.append(a, b);
-    $("list").append(li);
-  });
-  $("total").textContent = "UGX " + items.reduce((s,i) => s + i.amount, 0).toLocaleString();
-}
-$("form").onsubmit = e => {
-  e.preventDefault();
-  items.push({what:$("what").value, amount:Number($("amount").value)});
-  e.target.reset();
-  draw();
+document.getElementById("theme").onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
 };
 document.querySelectorAll("[data-f]").forEach(btn => btn.onclick = () => {
   document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b === btn));
   document.querySelectorAll("article").forEach(d => d.hidden = btn.dataset.f !== "all" && d.dataset.t !== btn.dataset.f);
 });
-draw();
 </script>
 </body>
 </html>

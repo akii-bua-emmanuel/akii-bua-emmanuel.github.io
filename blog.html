@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blog | Akii Bua Emmanuel</title>
+<style>body{max-width:700px;margin:auto;padding:24px;font:17px/1.6 system-ui,sans-serif;color:#0e2a30;background:#fff}h1,h2{line-height:1.2}h2{border-bottom:3px solid #ff5d8f}a{color:#5b3fd9}button{font:inherit;padding:10px 18px;border:0;border-radius:99px;background:#ffb703;cursor:pointer}@media print{.no{display:none}}</style></head><body><p class="no"><a href="index.html">Back to home</a></p><h1>Connecting my laptop to GitHub with SSH</h1><p>December 2026</p>
+<p>I wanted to upload code without typing a token every time, so I set up an SSH key.</p>
+<p>First I ran <code>ssh-keygen -t ed25519</code>. It made a private key, which stays on my laptop, and a public key, which I added to my GitHub settings.</p>
+<p>Then I tested it with <code>ssh -T git@github.com</code>. GitHub greeted me by username, so it worked.</p></body></html>
