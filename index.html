@@ -47,19 +47,19 @@ nav{position:sticky;top:0;background:var(--bg);padding-block:16px;z-index:2}
 .side{text-align:center;max-width:340px;width:100%;justify-self:center}
 .side .photo{width:200px;height:200px}
 /* colours and hover */
-:root{--g:linear-gradient(120deg,#ffb703,#ff5d8f,#7b5cff)}
-body{background:radial-gradient(circle at 10% 0%,#ffb70340,transparent 40%),radial-gradient(circle at 95% 25%,#7b5cff40,transparent 40%),radial-gradient(circle at 20% 90%,#00b4a040,transparent 45%),var(--bg) fixed}
+:root{--g:linear-gradient(120deg,#bfa374,#b08890,#8a87a6)}
+body{background:radial-gradient(circle at 10% 0%,#bfa37440,transparent 40%),radial-gradient(circle at 95% 25%,#8a87a640,transparent 40%),radial-gradient(circle at 20% 90%,#00b4a040,transparent 45%),var(--bg) fixed}
 nav{backdrop-filter:blur(10px);background:transparent}
 nav a{text-decoration:none;padding:4px 12px;border-radius:99px;transition:.25s}
 nav a:hover{background:var(--g);color:#fff}
 h2::after{content:"";display:block;width:60px;height:5px;border-radius:9px;background:var(--g)}
 .photo{border:5px solid transparent;background:var(--g) border-box;transition:.4s}
 .box{transition:.3s}
-.box:hover{transform:translateY(-8px);border-color:#ff5d8f;box-shadow:0 14px 34px #7b5cff55}
+.box:hover{transform:translateY(-8px);border-color:#b08890;box-shadow:0 14px 34px #8a87a655}
 .box:hover .photo{transform:rotate(4deg) scale(1.06)}
 .btns a,.filters button{border-radius:99px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;color:var(--ink);transition:.3s}
 .btns a:first-child,.btns a:hover,.filters button:hover,.filters button[aria-pressed=true]{background:var(--g) border-box;border-color:transparent;color:#1a0b2e;font-weight:600}
-.btns a:hover,.filters button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px #ff5d8f66}
+.btns a:hover,.filters button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px #b0889066}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.box:hover,.btns a:hover{transform:none}}
 details{border:0;padding:12px 0 0}summary{font-size:1rem}
 :root[data-theme=light]{--bg:#eef3f4;--card:#fff;--ink:#0e2a30;--soft:#4a646a;--line:#c9d8db}
@@ -74,7 +74,7 @@ details{border:0;padding:12px 0 0}summary{font-size:1rem}
     <p>Computer science student in Mbarara, Uganda</p>
     <h1>Learning to build backend and fintech systems</h1>
     <p>I’m Akii Bua Emmanuel, working towards a career as a backend and fintech engineer. I like building things that solve real problems.</p>
-    <div class="btns"><a href="#projects">See my projects</a><a href="#contact">Contact me</a><a href="cv.html">View my CV</a><a href="https://github.com/akii-bua-emmanuel">GitHub</a></div>
+    <div class="btns"><a href="#projects">See my projects</a><a href="#contact">Contact me</a><a href="cv.html">View my CV</a><a href="https://github.com/akii-bua-emmanuel">GitHub</a><a href="www.linkedin.com/in/akii-bua-emmanuel-b514653b6">LinkedIn</a></div>
   </div>
   <div class="box side"><img class="photo" src="me.jpg" alt="Akii Bua Emmanuel" onerror="this.remove()"><h3>Akii Bua Emmanuel</h3><p>Computer science, MUST</p><p>Building in public</p></div>
 </div>
@@ -108,7 +108,7 @@ details{border:0;padding:12px 0 0}summary{font-size:1rem}
 <footer id="contact">
   <h2>Get in touch</h2>
   <p><a href="mailto:akiibuaemma@gmail.com">akiibuaemma@gmail.com</a></p>
-  <p><a href="https://github.com/akii-bua-emmanuel">GitHub</a></p>
+  <p><a href="https://github.com/akii-bua-emmanuel">GitHub</a><a href="www.linkedin.com/in/akii-bua-emmanuel-b514653b6">LinkedIn</a></p>
 </footer>
 <script>
 document.getElementById("theme").onclick = () => {
