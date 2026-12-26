@@ -23,3 +23,32 @@ ul.focus li{display:list-item;list-style:disc;border:0;padding:0}
 pre{overflow-x:auto;font-size:.75rem}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .actions span{border:1px dashed var(--line);border-radius:99px;padding:5px 12px;opacity:.55;cursor:not-allowed}
+
+/* dark purple look */
+:root{--accent:#a733ff;--g:linear-gradient(120deg,#6a00f4,#b23cff)}
+:root[data-theme=dark]{--bg:#07050f;--card:#100c1d;--ink:#fff;--soft:#b9b4c9;--line:#2a1f45}
+body{background:radial-gradient(circle at 85% 8%,#8a1cff55,transparent 32%),radial-gradient(circle at 0% 55%,#4b00b833,transparent 40%),var(--bg) fixed}
+h1 span{background:none;color:#a733ff}
+h2::after{background:var(--g)}
+.photo{box-shadow:0 0 60px #9b2cffaa}
+.code{text-align:left;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.box,.cards>*{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.box.side{background:none;border:0}
+.box:hover{border-color:#a733ff;box-shadow:0 12px 34px #8a1cff55}
+.btns a,.filters button{border:1px solid #a733ff;border-radius:8px;background:transparent;color:var(--ink)}
+.btns a:first-child,.btns a:hover,.filters button:hover,.filters button[aria-pressed=true]{background:var(--g);border-color:transparent;color:#fff}
+.tag,.badge{border-color:#a733ff}
+.time{border-left:2px solid #a733ff}
+.time h3{position:relative}
+.time h3::before{content:"";position:absolute;left:-27px;top:6px;width:16px;height:16px;border-radius:50%;background:#a733ff}
+
+/* tighter hero */
+.hero{padding:24px 0;gap:24px;align-items:start}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0 0 10px}
+.hero>div>h3:first-child{font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.3;color:#c77dff;margin:0 0 14px}
+.hero .btns{margin-top:16px}
+section{padding:22px 0}
+#buildlog a[href="blog.html"]{display:inline-block;margin-top:14px;padding:10px 20px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;transition:.3s}
+#buildlog a[href="blog.html"]:hover{transform:translateY(-3px);box-shadow:0 8px 22px #9b2cff88}
+footer a[href*="tiktok.com"]{display:inline-block;margin:10px 12px 0 0;padding:8px 18px;border:2px solid #9b2cff;border-radius:99px;text-decoration:none}
+footer a[href*="tiktok.com"]:hover{background:#9b2cff;color:#fff}
