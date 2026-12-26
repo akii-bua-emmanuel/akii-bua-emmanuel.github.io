@@ -47,28 +47,33 @@ nav{position:sticky;top:0;background:var(--bg);padding-block:16px;z-index:2}
 .side{text-align:center;max-width:340px;width:100%;justify-self:center}
 .side .photo{width:200px;height:200px}
 /* colours and hover */
-:root{--g:linear-gradient(120deg,#bfa374,#b08890,#8a87a6)}
-body{background:radial-gradient(circle at 10% 0%,#bfa37440,transparent 40%),radial-gradient(circle at 95% 25%,#8a87a640,transparent 40%),radial-gradient(circle at 20% 90%,#00b4a040,transparent 45%),var(--bg) fixed}
+:root{--g:linear-gradient(120deg,#14d3c0,#7c00e0,#7c00e0)}
+body{background:radial-gradient(circle at 10% 0%,#14d3c040,transparent 40%),radial-gradient(circle at 95% 25%,#7c00e040,transparent 40%),radial-gradient(circle at 20% 90%,#00b4a040,transparent 45%),var(--bg) fixed}
 nav{backdrop-filter:blur(10px);background:transparent}
 nav a{text-decoration:none;padding:4px 12px;border-radius:99px;transition:.25s}
 nav a:hover{background:var(--g);color:#fff}
 h2::after{content:"";display:block;width:60px;height:5px;border-radius:9px;background:var(--g)}
 .photo{border:5px solid transparent;background:var(--g) border-box;transition:.4s}
 .box{transition:.3s}
-.box:hover{transform:translateY(-8px);border-color:#b08890;box-shadow:0 14px 34px #8a87a655}
+.box:hover{transform:translateY(-8px);border-color:#7c00e0;box-shadow:0 14px 34px #7c00e055}
 .box:hover .photo{transform:rotate(4deg) scale(1.06)}
 .btns a,.filters button{border-radius:99px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;color:var(--ink);transition:.3s}
 .btns a:first-child,.btns a:hover,.filters button:hover,.filters button[aria-pressed=true]{background:var(--g) border-box;border-color:transparent;color:#1a0b2e;font-weight:600}
-.btns a:hover,.filters button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px #b0889066}
+.btns a:hover,.filters button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 22px #7c00e066}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.box:hover,.btns a:hover{transform:none}}
 details{border:0;padding:12px 0 0}summary{font-size:1rem}
 :root[data-theme=light]{--bg:#eef3f4;--card:#fff;--ink:#0e2a30;--soft:#4a646a;--line:#c9d8db}
 :root[data-theme=dark]{--bg:#0b2127;--card:#12313a;--ink:#e8f3f4;--soft:#9fbac0;--line:#25505b}
 </style>
 <link rel="stylesheet" href="theme.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c00e0'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' fill='white' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Akii Bua Emmanuel | Backend and fintech">
+<meta property="og:description" content="Computer Science student at MUST, learning backend and fintech engineering in public.">
+<meta property="og:type" content="website">
 </head>
 <body>
-<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="cv.html">CV</a><a href="blog.html">Blog</a><button id="theme" type="button">Light / dark</button></nav>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="cv.html">CV</a><a href="#buildlog">Build log</a><button id="theme" type="button">Light / dark</button></nav>
 <main>
 <div class="hero">
   <div>
@@ -87,12 +92,36 @@ details{border:0;padding:12px 0 0}summary{font-size:1rem}
     <button data-f="python" aria-pressed="false">Python</button>
     <button data-f="product" aria-pressed="false">Campus product</button>
   </div>
-  <div class="cards"><article class="box" data-t="python"><img class="shot" src="expense.svg" alt=""><h3>Expense tracker</h3><p>A personal finance backend and web tool to categorize and analyze daily spending. Built to practice relational database schema design, SQL queries, and clean REST API endpoints.</p><details><summary>The story</summary><p>The problem: I want to know where my money goes. What I built and learned will be added as I work on it.</p></details><small>Python, SQLite, Flask. Planned</small></article><article class="box" data-t="product"><img class="shot" src="muster.svg" alt=""><h3>Muster Wave</h3><p>A peer-to-peer second-hand marketplace for MUST students. Focused on solving campus buyer-seller trust through student verification, secure user authentication, and structured product listings.</p><details><summary>The story</summary><p>The problem: students have things to sell but struggle to market them, and buyers want sellers they can trust.</p></details><small>Campus web app. Planned</small></article><article class="box" data-t="python"><img class="shot" src="wallet.svg" alt=""><h3>Mobile money wallet API</h3><p>A practice backend that moves pretend money between test accounts.</p><details><summary>The story</summary><p>Simulating a fault-tolerant mobile money wallet backend. Focused on implementing a double-entry ledger, preventing overdrafts with ACID transactions, handling duplicate payment requests via idempotency keys, and logging an auditable transaction history.</p></details><small>Python, FastAPI, PostgreSQL. Planned</small></article></div>
+  <div class="cards"><article class="box" data-t="python"><img class="shot" src="expense.svg" alt=""><h3>Expense tracker</h3><span class="tag badge">Planned</span><p>A personal tool to record and analyse daily spending.</p><h4>Engineering Focus</h4><ul class="focus"><li>Relational schema design</li><li>SQL queries by category and date</li><li>Clean REST endpoints</li></ul><div><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Flask</span></div><div class="actions"><span title="Coming soon">GitHub Repo</span><span title="Coming soon">Live / Docs</span></div></article><article class="box" data-t="product"><img class="shot" src="muster.svg" alt=""><h3>Muster Wave</h3><span class="tag badge">Planned</span><p>A second-hand marketplace for MUST students.</p><h4>Engineering Focus</h4><ul class="focus"><li>Student verification with email OTP</li><li>Secure login</li><li>Structured product listings</li></ul><div><span class="tag">Web app</span><span class="tag">Authentication</span></div><div class="actions"><span title="Coming soon">GitHub Repo</span><span title="Coming soon">Live / Docs</span></div></article><article class="box" data-t="python"><img class="shot" src="wallet.svg" alt=""><h3>Mobile money wallet API</h3><span class="tag badge">Planned</span><p>A practice wallet backend that moves pretend money safely.</p><h4>Engineering Focus</h4><ul class="focus"><li>Double-entry ledger</li><li>ACID transactions to prevent overdrafts</li><li>Idempotency keys for repeated requests</li></ul><div><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div><details><summary>View System Architecture</summary><svg viewBox="0 0 260 282" width="100%" role="img" aria-label="Planned transaction pipeline"><rect x="10" y="2" width="240" height="38" rx="8" fill="none" stroke="currentColor"/><text x="130" y="26" text-anchor="middle" font-size="13" fill="currentColor">Client request</text><path d="M130 40v20m-5-7 5 7 5-7" fill="none" stroke="currentColor"/><rect x="10" y="62" width="240" height="38" rx="8" fill="none" stroke="currentColor"/><text x="130" y="86" text-anchor="middle" font-size="13" fill="currentColor">FastAPI validation and auth</text><path d="M130 100v20m-5-7 5 7 5-7" fill="none" stroke="currentColor"/><rect x="10" y="122" width="240" height="38" rx="8" fill="none" stroke="currentColor"/><text x="130" y="146" text-anchor="middle" font-size="13" fill="currentColor">Idempotency check</text><path d="M130 160v20m-5-7 5 7 5-7" fill="none" stroke="currentColor"/><rect x="10" y="182" width="240" height="38" rx="8" fill="none" stroke="currentColor"/><text x="130" y="206" text-anchor="middle" font-size="13" fill="currentColor">PostgreSQL ACID ledger</text><path d="M130 220v20m-5-7 5 7 5-7" fill="none" stroke="currentColor"/><rect x="10" y="242" width="240" height="38" rx="8" fill="none" stroke="currentColor"/><text x="130" y="266" text-anchor="middle" font-size="13" fill="currentColor">Audit log</text></svg></details><details><summary>View Sample API Payload (POST /transfers)</summary><pre>Request
+{
+  "idempotency_key": "txn-0001",
+  "sender_account": "ACC-1001",
+  "receiver_account": "ACC-1002",
+  "amount": 5000,
+  "currency": "UGX"
+}
+
+Response: 201 Created
+{
+  "transfer_id": "TRF-0001",
+  "status": "completed",
+  "amount": 5000,
+  "currency": "UGX"
+}</pre></details><div class="actions"><span title="Coming soon">GitHub Repo</span><span title="Coming soon">Live / Docs</span></div></article></div>
 </section>
 
 <section>
   <h2>What I’m focusing on</h2>
   <div class="cards"><div class="box"><h3>Backend &amp; APIs</h3><p>Building RESTful APIs in Python (FastAPI, Flask), designing relational databases, and writing clean, testable server-side logic.</p></div><div class="box"><h3>Fintech &amp; Data Integrity</h3><p>Exploring payment workflows, double-entry ledgers, transaction safety, and API security fundamentals.</p></div><div class="box"><h3>Core CS &amp; Web Foundations</h3><p>Strengthening computer science fundamentals with C, alongside HTML, CSS, JavaScript, and Git for full-stack API testing.</p></div></div>
+</section>
+<section id="buildlog">
+<h2>Engineering Build Log</h2>
+<p>Design notes for what I plan to build.</p>
+<div class="cards">
+<div class="box"><time>2026</time><h3>01. Designing a Double-Entry Ledger Schema in SQL</h3><p>Planning how matching debit and credit rows can keep balances traceable.</p></div>
+<div class="box"><time>2026</time><h3>02. Handling Duplicate Requests with Idempotency Keys</h3><p>Planning how to stop double charges when a mobile network drops and a request is retried.</p></div>
+</div>
+<p><a href="blog.html">Visit my blog</a></p>
 </section>
 <section id="skills"><h2>Skills</h2><div class="cards"><div class="box"><h3>Languages</h3><p>Python, C, SQL (Learning), JavaScript (Learning)</p></div><div class="box"><h3>Backend &amp; Web</h3><p>FastAPI (Learning), Flask (Learning), REST APIs (Learning), HTML5, CSS3</p></div><div class="box"><h3>Databases &amp; Tools</h3><p>SQLite (Learning), PostgreSQL (Learning), Git &amp; GitHub, Linux</p></div><div class="box"><h3>Other</h3><p>Technical Documentation, Video Editing</p></div></div></section>
 <section>

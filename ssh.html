@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connecting to GitHub with SSH</title><link rel="stylesheet" href="blog.css"></head><body><main>
+<a href="blog.html">Back to the blog</a>
+<h1>Connecting my laptop to GitHub with SSH</h1>
+<p>December 2026</p>
+<p>I wanted to upload code without typing a token every time, so I set up an SSH key.</p>
+<p>First I ran <code>ssh-keygen -t ed25519</code>. It made a private key, which never leaves my laptop, and a public key, which I added to my GitHub settings.</p>
+<p>Then I tested it with <code>ssh -T git@github.com</code>. GitHub greeted me by username, so it worked.</p>
+</main></body></html>
